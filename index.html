@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1120" />
+    <meta
+      name="description"
+      content="Agenda oficial da liderança da PIB no Caiçara: cultos, eventos, aniversários e avisos."
+    />
+    <meta property="og:title" content="PIB no Caiçara — Agenda da Liderança" />
+    <meta
+      property="og:description"
+      content="Agenda oficial da liderança da PIB no Caiçara: cultos, eventos, aniversários e avisos."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pibcaicara.github.io/AGENDA_PIBCAICARA/" />
+    <meta property="og:image" content="https://pibcaicara.github.io/AGENDA_PIBCAICARA/logo.png" />
+    <meta property="og:image:alt" content="Logo da PIB no Caiçara" />
+    <link rel="canonical" href="https://pibcaicara.github.io/AGENDA_PIBCAICARA/" />
+    <!-- Abre a conexão com o banco cedo: a primeira consulta chega mais rápido. -->
+    <link rel="preconnect" href="https://lwoasfylaecfrpgktyrd.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://lwoasfylaecfrpgktyrd.supabase.co" />
+    <link rel="preload" as="image" href="/AGENDA_PIBCAICARA/logo.png" />
+    <link rel="manifest" href="/AGENDA_PIBCAICARA/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/AGENDA_PIBCAICARA/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/AGENDA_PIBCAICARA/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PIB Caiçara" />
+    <title>PIB no Caiçara — Agenda da Liderança</title>
+    <script type="module" crossorigin src="/AGENDA_PIBCAICARA/assets/index-CbxRLZvh.js"></script>
+    <link rel="modulepreload" crossorigin href="/AGENDA_PIBCAICARA/assets/vendor-react-Jmb6k8C5.js">
+    <link rel="modulepreload" crossorigin href="/AGENDA_PIBCAICARA/assets/vendor-supabase-me_urmBp.js">
+    <link rel="stylesheet" crossorigin href="/AGENDA_PIBCAICARA/assets/index-CjAoqClE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Destrave do app: se uma versão antiga ficar travada no aparelho
+      // (tela vazia, "Carregando…" sem fim ou arquivo da versão velha que
+      // não existe mais), este trecho — que roda antes do app — limpa só
+      // a versão guardada (service worker + cache) e recarrega. O login
+      // da pessoa NÃO é apagado.
+      ;(function () {
+        var HEAL_KEY = 'agenda-auto-destrave'
+
+        function limparVersaoGuardada() {
+          var jobs = []
+          if ('serviceWorker' in navigator) {
+            jobs.push(
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (r) { return r.unregister() }))
+              }),
+            )
+          }
+          if ('caches' in window) {
+            jobs.push(
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k) }))
+              }),
+            )
+          }
+          return Promise.all(jobs).catch(function () {})
+        }
+
+        function mostrarBotaoRecarregar() {
+          if (document.getElementById('destrave-app')) return
+          var box = document.createElement('div')
+          box.id = 'destrave-app'
+          box.setAttribute(
+            'style',
+            'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#0a1120;color:#eef2fb;font-family:system-ui,sans-serif;padding:24px;text-align:center',
+          )
+          box.innerHTML =
+            '<p style="font-size:18px;margin:0">O app demorou para abrir.</p>' +
+            '<button id="recarregar-app" style="background:#f5b93f;color:#0a1120;border:0;border-radius:12px;padding:14px 28px;font-size:17px;font-weight:700">Recarregar app</button>'
+          document.body.appendChild(box)
+          document.getElementById('recarregar-app').addEventListener('click', function () {
+            limparVersaoGuardada().then(function () { location.reload() })
+          })
+        }
+
+        function esconderBotaoRecarregar() {
+          var box = document.getElementById('destrave-app')
+          if (box) box.remove()
+        }
+
+        // Link de destrave: abrir com ?destravar=1 limpa a versão
+        // guardada e volta para o endereço normal, sem deslogar.
+        if (/[?&]destravar=1/.test(location.search)) {
+          document.body.innerHTML =
+            '<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0a1120;color:#eef2fb;font-family:system-ui,sans-serif;font-size:18px;padding:24px;text-align:center">Destravando o app…</div>'
+          limparVersaoGuardada().then(function () {
+            location.replace(location.pathname)
+          })
+          return
+        }
+
+        // Arquivo da versão velha não carregou (ex.: o aparelho guardou
+        // uma página antiga que pede arquivos que já saíram do ar):
+        // destrava sozinho uma vez por sessão; se travar de novo,
+        // mostra o botão.
+        function destravarSozinho() {
+          try {
+            if (sessionStorage.getItem(HEAL_KEY) === '1') {
+              mostrarBotaoRecarregar()
+              return
+            }
+            sessionStorage.setItem(HEAL_KEY, '1')
+          } catch (e) {}
+          limparVersaoGuardada().then(function () { location.reload() })
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var alvo = event.target
+            if (!alvo || alvo === window) return
+            var tag = alvo.tagName
+            var endereco = alvo.src || alvo.href || ''
+            if (
+              (tag === 'SCRIPT' || tag === 'LINK') &&
+              (endereco.indexOf('/assets/') !== -1 || endereco.indexOf('config.js') !== -1)
+            ) {
+              destravarSozinho()
+            }
+          },
+          true,
+        )
+        window.addEventListener('vite:preloadError', function () {
+          destravarSozinho()
+        })
+
+        // Tela vazia por 9s: mostra o botão.
+        setTimeout(function () {
+          var root = document.getElementById('root')
+          if (root && root.children.length === 0) mostrarBotaoRecarregar()
+        }, 9000)
+
+        // App montou mas não terminou de abrir em 12s (ex.: preso no
+        // "Carregando…"): mostra o botão por cima. Se o app terminar
+        // de abrir depois, o botão some sozinho.
+        var vigia = setInterval(function () {
+          if (window.__AGENDA_PRONTO__) {
+            esconderBotaoRecarregar()
+            clearInterval(vigia)
+          }
+        }, 1000)
+        setTimeout(function () {
+          if (!window.__AGENDA_PRONTO__) mostrarBotaoRecarregar()
+        }, 12000)
+      })()
+    </script>
+    <script src="/AGENDA_PIBCAICARA/config.js"></script>
+  </body>
+</html>
