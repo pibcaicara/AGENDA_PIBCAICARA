@@ -5,7 +5,7 @@
 // mudam no mesmo endereço, então vêm direto do cache. As páginas buscam a
 // rede primeiro (publicação nova aparece na hora) e só usam o cache sem
 // internet. Logo e ícones abrem do cache e atualizam em segundo plano.
-const CACHE = 'pib-caiara-agenda-v12'
+const CACHE = 'pib-caiara-agenda-v13'
 const BASE = new URL(self.registration.scope).pathname
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'icon-512.png', BASE + 'logo.png']
 
