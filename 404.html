@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1120" />
+    <meta name="theme-color" content="#150a33" />
     <meta
       name="description"
       content="Agenda oficial da liderança da PIB no Caiçara: cultos, eventos, aniversários e avisos."
@@ -30,10 +30,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PIB Caiçara" />
     <title>PIB no Caiçara — Agenda da Liderança</title>
-    <script type="module" crossorigin src="/AGENDA_PIBCAICARA/assets/index-Dp6Q0NRl.js"></script>
+    <script type="module" crossorigin src="/AGENDA_PIBCAICARA/assets/index-jvDFeF_l.js"></script>
     <link rel="modulepreload" crossorigin href="/AGENDA_PIBCAICARA/assets/vendor-react-BP-0ON3d.js">
     <link rel="modulepreload" crossorigin href="/AGENDA_PIBCAICARA/assets/vendor-supabase-me_urmBp.js">
-    <link rel="stylesheet" crossorigin href="/AGENDA_PIBCAICARA/assets/index-CZ2E5nGc.css">
+    <link rel="stylesheet" crossorigin href="/AGENDA_PIBCAICARA/assets/index-DXhkyM6e.css">
   </head>
   <body>
     <div id="root"></div>
@@ -71,11 +71,11 @@
           box.id = 'destrave-app'
           box.setAttribute(
             'style',
-            'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#0a1120;color:#eef2fb;font-family:system-ui,sans-serif;padding:24px;text-align:center',
+            'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#150a33;color:#f5f2ff;font-family:system-ui,sans-serif;padding:24px;text-align:center',
           )
           box.innerHTML =
             '<p style="font-size:18px;margin:0">O app demorou para abrir.</p>' +
-            '<button id="recarregar-app" style="background:#f5b93f;color:#0a1120;border:0;border-radius:12px;padding:14px 28px;font-size:17px;font-weight:700">Recarregar app</button>'
+            '<button id="recarregar-app" style="background:#f5b93f;color:#150a33;border:0;border-radius:12px;padding:14px 28px;font-size:17px;font-weight:700">Recarregar app</button>'
           document.body.appendChild(box)
           document.getElementById('recarregar-app').addEventListener('click', function () {
             limparVersaoGuardada().then(function () { location.reload() })
@@ -91,7 +91,7 @@
         // guardada e volta para o endereço normal, sem deslogar.
         if (/[?&]destravar=1/.test(location.search)) {
           document.body.innerHTML =
-            '<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#0a1120;color:#eef2fb;font-family:system-ui,sans-serif;font-size:18px;padding:24px;text-align:center">Destravando o app…</div>'
+            '<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#150a33;color:#f5f2ff;font-family:system-ui,sans-serif;font-size:18px;padding:24px;text-align:center">Destravando o app…</div>'
           limparVersaoGuardada().then(function () {
             location.replace(location.pathname)
           })
